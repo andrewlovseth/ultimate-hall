@@ -1,0 +1,78 @@
+// Plain HTML tables typed into a WYSIWYG "Copy" field (e.g. the Johnny
+// Appleseeds roster). Same look as the championships table on member pages.
+// Phones: each row stacks, first cell bold, the rest on one line split by " · ".
+.copy table {
+    width: 100%;
+    font-family: $work-sans;
+    font-size: 0.875rem;
+    line-height: 1.4;
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        display: block;
+        padding: 0.75rem 0;
+
+        & + tr {
+            border-top: 1px solid #d5d5d5;
+        }
+    }
+
+    td {
+        display: inline;
+
+        &:first-child {
+            display: block;
+            font-weight: 600;
+        }
+
+        & + td:not(:nth-child(2))::before {
+            content: " · ";
+        }
+    }
+
+    @include tablet-small {
+        thead {
+            display: table-header-group;
+            text-align: left;
+            background: $charcoal;
+            color: $white;
+        }
+
+        th {
+            padding: 0.625rem 1rem 0.5rem;
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tr {
+            display: table-row;
+            padding: 0;
+
+            & + tr {
+                border-top: 0;
+
+                td {
+                    border-top: 1px solid #d5d5d5;
+                }
+            }
+        }
+
+        td,
+        td:first-child {
+            display: table-cell;
+            padding: 0.75rem 1rem 0.625rem;
+        }
+
+        td:first-child {
+            font-weight: 600;
+        }
+
+        td + td:not(:nth-child(2))::before {
+            content: none;
+        }
+    }
+}
